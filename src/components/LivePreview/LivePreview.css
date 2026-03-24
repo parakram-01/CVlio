@@ -1,0 +1,475 @@
+/* src/components/LivePreview/LivePreview.css */
+:root {
+  --page-width: 210mm;
+  --page-min-height: 297mm;
+}
+
+.resume-paper {
+  background: #f1f5f9;
+  width: 100%;
+  max-width: var(--page-width);
+  min-height: var(--page-min-height);
+  box-shadow: none;
+  color: #222;
+  box-sizing: border-box;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 0;
+}
+
+.resume-page {
+  background: white;
+  width: 210mm;
+  min-height: 297mm; /* Fixed min height for A4 */
+  box-sizing: border-box;
+  position: relative;
+  padding: 20mm;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  margin: 0 auto 30px auto;
+  /* Allow content to grow, but visually mark the end of the first page */
+}
+
+/* Visual Page Break Marker */
+.resume-page::after {
+  content: "--- PAGE 1 END ---";
+  position: absolute;
+  top: 297mm;
+  left: 0;
+  width: 100%;
+  border-top: 2px dashed #cbd5e1;
+  color: #94a3b8;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 2px;
+  padding-top: 5px;
+  pointer-events: none;
+  display: block;
+}
+
+/* Support for even second page end if needed */
+.resume-page-break-2 {
+  position: absolute;
+  top: 594mm; /* 297 * 2 */
+  left: 0;
+  width: 100%;
+  border-top: 2px dashed #cbd5e1;
+  display: block;
+}
+
+/* Text Size Scaling */
+.text-small { font-size: 0.85rem; }
+.text-medium { font-size: 1rem; }
+.text-large { font-size: 1.15rem; }
+
+.text-small .resume-name { font-size: 24px; }
+.text-medium .resume-name { font-size: 32px; }
+.text-large .resume-name { font-size: 40px; }
+
+.text-small .resume-section-title { font-size: 14px; }
+.text-medium .resume-section-title { font-size: 18px; }
+.text-large .resume-section-title { font-size: 22px; }
+
+.resume-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* =======================================
+   GENERAL ELEMENTS
+   ======================================= */
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #444;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.resume-exp-meta {
+  text-align: right;
+}
+
+.resume-exp-location {
+  font-size: 0.85em;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.resume-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.resume-skill-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9em;
+}
+
+.skill-level {
+  font-size: 0.8em;
+  color: #64748b;
+  font-style: italic;
+}
+
+.resume-signature-container {
+  margin-top: 40px;
+  align-self: flex-end;
+  text-align: right;
+  min-width: 200px;
+}
+
+.signature-image {
+  max-height: 60px;
+  width: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.signature-text {
+  font-family: 'Dancing Script', cursive, serif;
+  font-size: 1.8rem;
+  color: #222;
+}
+
+/* =======================================
+   TEMPLATE: PROFESSIONAL (Default)
+   ======================================= */
+.template-professional .resume-page {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.template-professional .resume-header {
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--accent-color, #2b2b2b);
+  padding-bottom: 20px;
+}
+
+.template-professional .resume-name {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 5px 0;
+  color: var(--accent-color, #111);
+  font-weight: bold;
+}
+
+.template-professional .resume-section-title {
+  text-transform: uppercase;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+  margin: 20px 0 12px 0;
+  color: var(--accent-color, #222);
+  font-weight: bold;
+}
+
+.template-professional .resume-exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.template-professional .resume-exp-position {
+  font-weight: bold;
+  color: #111;
+  margin: 0;
+}
+
+/* =======================================
+   TEMPLATE: MODERN
+   ======================================= */
+.template-modern .resume-page {
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 0;
+}
+
+.template-modern .resume-header {
+  background: var(--accent-color, #0066cc);
+  color: white;
+  padding: 40px;
+}
+
+.template-modern .resume-name {
+  font-weight: 800;
+  margin: 0 0 5px 0;
+  color: white;
+}
+
+.template-modern .resume-contact {
+  color: rgba(255, 255, 255, 0.9);
+  justify-content: flex-start;
+}
+
+.template-modern .resume-body {
+  padding: 30px 40px;
+}
+
+.template-modern .resume-section-title {
+  color: var(--accent-color, #0066cc);
+  font-weight: 700;
+  margin: 20px 0 15px 0;
+  display: inline-block;
+}
+
+.template-modern .resume-exp-dates {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--accent-color, #0066cc);
+  background: rgba(0,0,0,0.05);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* =======================================
+   TEMPLATE: SIMPLE
+   ======================================= */
+.template-simple .resume-page {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.template-simple .resume-section {
+  display: flex;
+  margin-bottom: 25px;
+}
+
+.template-simple .resume-section-title {
+  width: 150px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-color, #444);
+  font-weight: 600;
+  margin: 0;
+  padding-top: 2px;
+}
+
+/* =======================================
+   TEMPLATE: EXECUTIVE
+   ======================================= */
+.template-executive .resume-page {
+  font-family: Georgia, serif;
+}
+
+.template-executive .resume-header {
+  border-bottom: 3px double var(--accent-color, #222);
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.template-executive .resume-section-title {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-color, #222);
+  margin: 20px 0 15px 0;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+/* =======================================
+   TEMPLATE: ENTRY LEVEL
+   ======================================= */
+.template-entry .resume-page {
+  font-family: 'Roboto', 'Arial', sans-serif;
+}
+
+.template-entry .resume-header {
+  text-align: center;
+  background: #f4f6f8;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  border-top: 5px solid var(--accent-color, #0066cc);
+}
+
+.template-entry .resume-section-title { 
+  text-transform: uppercase; 
+  color: white; 
+  background: var(--accent-color, #0066cc); 
+  display: inline-block; 
+  padding: 4px 10px; 
+  border-radius: 4px; 
+  margin-bottom: 15px; 
+}
+
+/* Layouts */
+.resume-layout-sidebar {
+  display: flex;
+  gap: 30px;
+  min-height: 100%;
+}
+
+.main-column {
+  flex: 2;
+  min-width: 0;
+}
+
+.sidebar-column {
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid #f1f5f9;
+  padding-left: 20px;
+}
+
+/* Skill Indicators */
+.skill-item-visual {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.85em;
+}
+
+.skill-bar-bg {
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: var(--accent-color, #0066cc);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* General Layout helpers */
+.resume-experience-item {
+  margin-bottom: 20px;
+  page-break-inside: avoid;
+}
+
+.resume-exp-desc {
+  line-height: 1.5;
+  color: #444;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .resume-paper {
+    padding: 0;
+    gap: 0;
+    box-shadow: none;
+    background: white;
+  }
+  .resume-page {
+    box-shadow: none;
+    margin: 0;
+    padding: 20mm;
+  }
+}
+
+/* =======================================
+   ATS-FRIENDLY TEMPLATES (22 VARIATIONS)
+   ======================================= */
+
+/* ATS-1: Standard Serif (Modern Classic) */
+.template-ats-1 .resume-page { font-family: 'Times New Roman', Times, serif; }
+.template-ats-1 .resume-header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+.template-ats-1 .resume-name { font-size: 28pt; font-weight: bold; margin-bottom: 5px; }
+.template-ats-1 .resume-section-title { font-size: 14pt; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #000; margin: 15px 0 10px 0; }
+.template-ats-1 .experience-header, .template-ats-1 .education-header { display: flex; justify-content: space-between; font-weight: bold; }
+
+/* ATS-2: Clean Sans (Professional) */
+.template-ats-2 .resume-page { font-family: Arial, Helvetica, sans-serif; }
+.template-ats-2 .resume-header { border-left: 5px solid var(--accent-color, #000); padding-left: 20px; margin-bottom: 25px; }
+.template-ats-2 .resume-section-title { font-size: 13pt; font-weight: bold; color: var(--accent-color, #333); border-bottom: 1px solid #ddd; margin-top: 20px; }
+
+/* ATS-3: Modern Minimalist */
+.template-ats-3 .resume-page { font-family: 'Inter', sans-serif; line-height: 1.4; }
+.template-ats-3 .resume-section-title { background: #f4f4f4; padding: 5px 10px; font-weight: 700; border-radius: 4px; margin-top: 15px; }
+
+/* ATS-4: Executive Serif */
+.template-ats-4 .resume-page { font-family: Georgia, serif; }
+.template-ats-4 .resume-name { font-variant: small-caps; letter-spacing: 2px; text-align: center; }
+.template-ats-4 .resume-section-title { text-align: center; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 2px 0; margin-top: 20px; }
+
+/* ATS-5: High-Density (Compact) */
+.template-ats-5 .resume-page { font-family: 'Calibri', sans-serif; font-size: 10pt; padding: 15mm; }
+.template-ats-5 .resume-section-title { font-weight: 900; border-bottom: 2px solid #555; margin-top: 10px; }
+
+/* ATS-6: Bold Section Sidebar Feel (Single Column) */
+.template-ats-6 .resume-section { display: flex; margin-bottom: 15px; }
+.template-ats-6 .resume-section-title { width: 140px; flex-shrink: 0; font-size: 11pt; color: var(--accent-color, #0056b3); font-weight: bold; text-transform: uppercase; }
+
+/* ATS-7: Traditional Bordered */
+.template-ats-7 .resume-page { border: 1px solid #eee; }
+.template-ats-7 .resume-section-title { border-left: 4px solid #000; padding-left: 10px; background: #fafafa; }
+
+/* ATS-8: Academic Style */
+.template-ats-8 .resume-page { font-family: 'Times New Roman', serif; text-align: justify; }
+.template-ats-8 .resume-name { text-decoration: underline; font-size: 24pt; }
+.template-ats-8 .resume-section-title { font-style: italic; font-weight: bold; border-bottom: 1px double #000; }
+
+/* ATS-9: Modern Corporate (Blue) */
+.template-ats-9 .resume-section-title { color: #1a365d; border-bottom: 2px solid #1a365d; font-weight: bold; }
+.template-ats-9 .experience-company { color: #2c5282; }
+
+/* ATS-10: Grayscale Professional */
+.template-ats-10 .resume-page { color: #333; }
+.template-ats-10 .resume-header { background: #333; color: #fff; padding: 20px; margin: -20mm -20mm 20px -20mm; }
+.template-ats-10 .resume-contact { color: #ccc; }
+
+/* ATS-11: Minimal Sans */
+.template-ats-11 .resume-page { font-family: 'Helvetica', sans-serif; }
+.template-ats-11 .resume-section-title { letter-spacing: 3px; font-weight: 300; text-transform: uppercase; border-bottom: 1px solid #eee; }
+
+/* ATS-12: Double-Rule Header */
+.template-ats-12 .resume-header { border-top: 3px solid #000; border-bottom: 1px solid #000; padding: 10px 0; text-align: center; }
+
+/* ATS-13: Left-Aligned Bold */
+.template-ats-13 .resume-name { text-align: left; border-bottom: 4px solid #000; display: inline-block; padding-right: 50px; }
+
+/* ATS-14: Professional Slate */
+.template-ats-14 .resume-section-title { border-bottom: 1px solid #cbd5e1; color: #475569; font-weight: 600; }
+
+/* ATS-15: Elegant Serif */
+.template-ats-15 .resume-page { font-family: 'Georgia', serif; }
+.template-ats-15 .resume-name { font-style: italic; font-weight: normal; font-size: 32pt; }
+
+/* ATS-16: Tech-Friendly (Roboto) */
+.template-ats-16 .resume-page { font-family: 'Roboto', sans-serif; }
+.template-ats-16 .resume-section-title { color: #000; font-weight: 900; background: #e2e8f0; padding: 4px 8px; }
+
+/* ATS-17: Simple Underlined */
+.template-ats-17 .resume-section-title { text-decoration: underline; text-underline-offset: 4px; margin-bottom: 12px; }
+
+/* ATS-18: Multi-Level Header */
+.template-ats-18 .resume-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #333; padding-bottom: 5px; }
+
+/* ATS-19: Compact Professional */
+.template-ats-19 .resume-page { font-size: 9.5pt; line-height: 1.2; }
+.template-ats-19 .resume-section { margin-bottom: 10px; }
+
+/* ATS-20: Modern Open Sans */
+.template-ats-20 .resume-page { font-family: 'Open Sans', sans-serif; }
+.template-ats-20 .resume-section-title { border-left: 8px solid var(--accent-color, #000); padding-left: 12px; }
+
+/* ATS-21: Classic Narrow */
+.template-ats-21 .resume-page { font-family: Arial, narrow, sans-serif; }
+.template-ats-21 .resume-header { text-align: right; border-right: 5px solid #000; padding-right: 20px; }
+
+/* ATS-22: Balanced Serif */
+.template-ats-22 .resume-page { font-family: 'Palatino', 'Book Antiqua', Palatino, serif; }
+.template-ats-22 .resume-section-title { display: flex; align-items: center; }
+.template-ats-22 .resume-section-title::after { content: ""; flex: 1; height: 1px; background: #ccc; margin-left: 15px; }
